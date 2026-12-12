@@ -35,7 +35,7 @@ input{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;back
 </head>
 <body>
 <div class="w">
-<h1>👑 Vote Miss Kouogouo</h1>
+<h1>👑 Vote Miss Kouogouo 2026</h1>
 <p class="sub">Noël en famille · 1 vote = 100 FCFA</p>
 
 <div class="card"><b>1. Choisis ta candidate</b><div class="grid" id="list" style="margin-top:10px"></div></div>
@@ -61,14 +61,21 @@ input{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;back
 var PRICE=100;
 var WHATSAPP="237678556679";
 var MTN="678 55 66 79";
-var ORANGE="";
+var ORANGE="640 32 41 68";
+var ORANGE_NOM="Kelvine Manho Tah";
 var CANDS=[
- {name:"Candidate 1",photo:""},
- {name:"Candidate 2",photo:""},
- {name:"Candidate 3",photo:""},
- {name:"Candidate 4",photo:""},
- {name:"Candidate 5",photo:""},
- {name:"Candidate 6",photo:""}
+ {name:"Abili Dimbele Manuella Naomi",photo:""},
+ {name:"Djougne Takou Ange Judicaelle",photo:""},
+ {name:"Kayou Marie Ange",photo:""},
+ {name:"Kennang Sonya",photo:""},
+ {name:"Mata Ange Divine",photo:""},
+ {name:"Nde Makou Elvira Mélissa",photo:""},
+ {name:"Ngamou Crayol",photo:""},
+ {name:"Noubissi Fozeu Abigaelle",photo:""},
+ {name:"Signe Adeline Flore",photo:""},
+ {name:"Tabe Egbe Solantine",photo:""},
+ {name:"Takam Leslie Joyce",photo:""},
+ {name:"Tamtchap Naoussi Dailafl",photo:""}
 ];
 /* ====================== */
 var sel=-1,qty=1;
@@ -87,7 +94,7 @@ function renderList(){
 }
 function addPay(l,n){var d=document.createElement("div");d.className="pay";var a=document.createElement("span");a.textContent=l;var b=document.createElement("b");b.textContent=n;d.append(a,b);$("pays").appendChild(d)}
 if(MTN)addPay("MTN Mobile Money",MTN);
-if(ORANGE)addPay("Orange Money",ORANGE);
+if(ORANGE)addPay("Orange Money ("+ORANGE_NOM+")",ORANGE);
 function upd(){$("q").textContent=qty;$("t").textContent=(qty*PRICE).toLocaleString("fr-FR")}
 function ready(){return sel>=0&&$("n").value.trim()&&$("r").value.trim()}
 function msg(){return "Bonjour, je confirme mon vote Miss.\nCandidate : "+CANDS[sel].name+" (N° "+(sel+1)+")\nNombre de votes : "+qty+"\nMontant : "+(qty*PRICE)+" FCFA\nNom : "+$("n").value.trim()+"\nID transaction : "+$("r").value.trim()}
