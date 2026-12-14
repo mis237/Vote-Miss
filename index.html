@@ -16,7 +16,7 @@ h1{font-size:1.5rem;margin:8px 0 4px;color:var(--ac)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cand{border:2px solid var(--bd);border-radius:12px;padding:12px 8px;text-align:center;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
 .cand.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac) inset}
-.av{width:84px;height:84px;border-radius:50%;background:var(--ac2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.6rem;margin:0 auto 6px;object-fit:cover}
+.av{width:84px;height:84px;border-radius:50%;background:var(--ac2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.6rem;margin:0 auto 6px;object-fit:cover;object-position:50% 20%}
 .num{font-size:.8rem;color:var(--mut)}
 label{display:block;font-weight:600;margin:10px 0 4px}
 input{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
@@ -65,22 +65,22 @@ var ORANGE="640 32 41 68";
 var ORANGE_NOM="Kelvine Manho Tah";
 var CANDS=[
  {name:"Abili Dimbele Manuella Naomi",photo:""},
- {name:"Djougne Takou Ange Judicaelle",photo:""},
- {name:"Kayou Marie Ange",photo:""},
- {name:"Kennang Sonya",photo:""},
- {name:"Mata Ange Divine",photo:""},
- {name:"Nde Makou Elvira Mélissa",photo:""},
- {name:"Ngamou Crayol",photo:""},
- {name:"Noubissi Fozeu Abigaelle",photo:""},
- {name:"Signe Adeline Flore",photo:""},
- {name:"Tabe Egbe Solantine",photo:""},
- {name:"Takam Leslie Joyce",photo:""},
- {name:"Tamtchap Naoussi Dailafl",photo:""}
+ {name:"Djougne Takou Ange Judicaelle",photo:"1000560431.jpg"},
+ {name:"Kayou Marie Ange",photo:"1000560416.jpg"},
+ {name:"Kennang Sonya",photo:"1000554831.jpg"},
+ {name:"Mata Ange Divine",photo:"1000558964.jpg"},
+ {name:"Nde Makou Elvira Mélissa",photo:"1000560423.jpg"},
+ {name:"Ngamou Crayol",photo:"1000560427.jpg"},
+ {name:"Noubissi Fozeu Abigaelle",photo:"1000560430.jpg"},
+ {name:"Signe Adeline Flore",photo:"1000553251.jpg"},
+ {name:"Tabe Egbe Solantine",photo:"1000560429.jpg"},
+ {name:"Takam Leslie Joyce",photo:"1000560432.jpg"},
+ {name:"Tamtchap Naoussi Dailafl",photo:"1000560433.jpg"}
 ];
 /* ====================== */
 var sel=-1,qty=1;
 var $=function(i){return document.getElementById(i)};
-function avatar(c){var e;if(c.photo){e=document.createElement("img");e.src=c.photo;e.alt=c.name}else{e=document.createElement("div");e.textContent=c.name.trim().charAt(0).toUpperCase()}e.className="av";return e}
+function avatar(c){var e;if(c.photo){e=document.createElement("img");e.src=c.photo;e.alt=c.name;e.loading="lazy"}else{e=document.createElement("div");e.textContent=c.name.trim().charAt(0).toUpperCase()}e.className="av";return e}
 function renderList(){
   var l=$("list");l.innerHTML="";
   CANDS.forEach(function(c,i){
