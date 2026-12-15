@@ -26,11 +26,13 @@ input{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;back
 .tot{text-align:center;font-size:1.1rem;margin:10px 0}
 .tot b{color:var(--ac);font-size:1.4rem}
 .pay{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--bd)}
-.pay:last-child{border:0}
+.om{padding-top:10px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.15rem;font-weight:700;text-align:center;padding:12px 8px;border:2px dashed var(--ac);border-radius:10px;margin:8px 0;word-break:break-all;color:var(--ac)}
 .btn{display:block;text-align:center;text-decoration:none;width:100%;padding:14px;border-radius:12px;background:var(--ac);color:#fff;font-weight:700;font-size:1.05rem}
 .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
 .cp{width:100%;margin-top:8px;padding:11px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
 .note{font-size:.85rem;color:var(--mut)}
+.steps{font-size:.9rem;margin:8px 0 0;padding-left:20px}
 </style>
 </head>
 <body>
@@ -61,7 +63,7 @@ input{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;back
 var PRICE=100;
 var WHATSAPP="237678556679";
 var MTN="678 55 66 79";
-var ORANGE="640 32 41 68";
+var ORANGE_CODE="3308866";
 var ORANGE_NOM="Kelvine Manho Tah";
 var CANDS=[
  {name:"Abili Dimbele Manuella Naomi",photo:""},
@@ -93,9 +95,27 @@ function renderList(){
   });
 }
 function addPay(l,n){var d=document.createElement("div");d.className="pay";var a=document.createElement("span");a.textContent=l;var b=document.createElement("b");b.textContent=n;d.append(a,b);$("pays").appendChild(d)}
+function ussd(){return "#150*46*"+ORANGE_CODE+"*"+(qty*PRICE)+"#"}
 if(MTN)addPay("MTN Mobile Money",MTN);
-if(ORANGE)addPay("Orange Money ("+ORANGE_NOM+")",ORANGE);
-function upd(){$("q").textContent=qty;$("t").textContent=(qty*PRICE).toLocaleString("fr-FR")}
+if(ORANGE_CODE){
+  var om=document.createElement("div");om.className="om";
+  var t1=document.createElement("b");t1.textContent="Orange Money (compte : "+ORANGE_NOM+")";
+  var cd=document.createElement("div");cd.className="code";cd.id="ucode";
+  var cu=document.createElement("button");cu.className="cp";cu.type="button";cu.id="cu";
+  var st=document.createElement("ol");st.className="steps";
+  ["Appuie sur « Copier le code » ci-dessous.","Ouvre le clavier d’appel de ton téléphone (là où tu tapes un numéro).","Colle le code, puis appuie sur le bouton d’appel.","Entre ton code secret Orange Money pour valider."].forEach(function(s){var li=document.createElement("li");li.textContent=s;st.appendChild(li)});
+  var nt=document.createElement("p");nt.className="note";nt.textContent="Format du code : #150*46*"+ORANGE_CODE+"*MONTANT#. Le montant est déjà rempli pour toi.";
+  cu.onclick=function(){
+    var t=ussd();
+    try{navigator.clipboard.writeText(t).then(function(){cu.textContent="Copié ✓ — colle-le dans le clavier d’appel"},function(){cu.textContent="Copie impossible : compose "+t})}
+    catch(e){cu.textContent="Copie impossible : compose "+t}
+  };
+  om.append(t1,cd,cu,st,nt);$("pays").appendChild(om);
+}
+function upd(){
+  $("q").textContent=qty;$("t").textContent=(qty*PRICE).toLocaleString("fr-FR");
+  if($("ucode")){$("ucode").textContent=ussd();$("cu").textContent="📋 Copier le code ("+(qty*PRICE)+" FCFA)"}
+}
 function ready(){return sel>=0&&$("n").value.trim()&&$("r").value.trim()}
 function msg(){return "Bonjour, je confirme mon vote Miss.\nCandidate : "+CANDS[sel].name+" (N° "+(sel+1)+")\nNombre de votes : "+qty+"\nMontant : "+(qty*PRICE)+" FCFA\nNom : "+$("n").value.trim()+"\nID transaction : "+$("r").value.trim()}
 function chk(){var ok=ready();$("go").setAttribute("aria-disabled",ok?"false":"true");if(ok)$("go").href="https://api.whatsapp.com/send?phone="+WHATSAPP+"&text="+encodeURIComponent(msg());else $("go").removeAttribute("href")}
